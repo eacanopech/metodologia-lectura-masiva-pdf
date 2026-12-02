@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+# Nunca subir datos reales de clientes ni salidas de trabajo
+SALIDAS/
+_evidencia/
+*.pdf
+!ejemplo/ejemplo.pdf
+*.docx
+*.xlsx
+datos/

@@ -1,0 +1,5 @@
+numpy
+opencv-python-headless
+Pillow
+openpyxl
+reportlab   # solo para crear el PDF de ejemplo

@@ -1,0 +1,19 @@
+{
+ "idioma_ocr": "spa",
+ "tessdata": "",
+ "tipos_de_pagina": {
+   "cuadro": ["CUADRO DE CONSTRUCCION"],
+   "presentacion": ["CERTIFICADO DE MEDIDAS"]
+ },
+ "regex_identidad": "FOLIO\\s*(\\d{1,4})",
+ "regex_campos": {},
+ "tabla": {
+   "tipo_de_pagina": "cuadro",
+   "columnas": 7,
+   "listas_blancas": ["0123456789", "0123456789", "NSEW0123456789.'\"° ", "0123456789.", "0123456789", "0123456789,.", "0123456789,."],
+   "lista_blanca_pie": "SUPERFICIE=M0123456789,. ",
+   "columna_ancla": 5,
+   "digitos_minimos_ancla": 10,
+   "columnas_a_comparar": {"RUMBO": [2, "rumbo"], "DISTANCIA": [3, "digitos"], "Y": [5, "digitos"], "X": [6, "digitos"]}
+ }
+}
