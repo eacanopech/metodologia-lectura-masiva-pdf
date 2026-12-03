@@ -96,6 +96,7 @@ carpeta `tessdata` de la instalación (`$(brew --prefix)/share/tessdata/`).
 |---|---|
 | [`docs/METODOLOGIA.md`](docs/METODOLOGIA.md) | La metodología completa: cuándo usarla, contrato documental, flujo paso a paso, contratos de datos, lecciones aprendidas e instrucción para arrancar con un agente. **Empieza aquí.** |
 | [`plantillas/`](plantillas) | `AGENTS_plantilla.md` (reglas del proyecto para cualquier agente) y `CLAUDE.md`. |
+| [`skills/`](skills) | `lectura-masiva-pdf/SKILL.md`: skill para cualquier agente (Muse, Claude, Codex) — verifica Tesseract primero e inicia el flujo de transcripción o verificación de PDF escaneados. |
 | [`herramientas/`](herramientas) | Scripts de Python reutilizables (ver abajo). |
 | [`ejemplo/`](ejemplo) | PDF ficticio, configuración y datos esperados para probar todo de punta a punta. |
 
