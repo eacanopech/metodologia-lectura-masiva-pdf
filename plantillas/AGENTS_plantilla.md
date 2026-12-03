@@ -45,10 +45,14 @@ PROYECTO\
 4. Nunca sobrescribir un paquete ni un entregable: `_v2`, `_v3`…
 5. Todo se escribe en `SALIDAS\`.
 6. No instalar software sin autorización del usuario.
-7. Únicas causas para detenerse: cambió una fuente, fallan las pruebas o no se puede escribir.
+7. Únicas causas para detenerse: cambió una fuente, fallan las pruebas, no se puede escribir, o falta
+   Tesseract / el modelo `spa` (en ese caso, indicar al usuario cómo instalarlo según el Paso 0 del README).
 
 ## 4. Herramientas autorizadas
-<Python, Tesseract (ruta e idioma), scripts del proyecto y sus pruebas.>
+Python, Tesseract 5 + modelo `spa` (`tessdata_best`), scripts del proyecto y sus pruebas.
+**Antes del primer comando:** verificar Tesseract con `tesseract --version` y
+`tesseract --list-langs` (debe aparecer `spa`); si falta, detenerse e indicar al usuario cómo instalarlo
+(README del repo, Paso 0). No se avanza sin Tesseract.
 
 ## 5. Contrato documental
 | Dato | Fuente que manda | Fuente de apoyo | Si difieren | Si falta |

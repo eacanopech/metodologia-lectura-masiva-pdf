@@ -11,6 +11,61 @@ cientos de certificados escaneados contra borradores en Word para preparar una e
 para lotificaciones y divisiones de predios, y para cualquier tarea con muchos PDF: expedientes,
 constancias, certificados, identificaciones, estados de cuenta, etc.
 
+## Paso 0 — Tesseract: verificar antes de todo
+
+El OCR es el primer paso del flujo y depende de Tesseract con el modelo de español.
+**Antes de cualquier otro comando, el agente verifica que esté instalado; si falta,
+se detiene y le indica al usuario cómo instalarlo. Sin Tesseract no se avanza.**
+
+En cualquier terminal:
+
+```sh
+tesseract --version
+tesseract --list-langs
+```
+
+En la lista de idiomas debe aparecer `spa`. Si el comando no se reconoce, Tesseract no está
+instalado o no está en el PATH. Si la lista no trae `spa`, falta el modelo de español.
+
+### Windows
+
+Instalador oficial (UB-Mannheim, los builds estándar de Tesseract 5 para Windows):
+
+1. Descargar el instalador de 64 bits (`tesseract-ocr-w64-setup-5.x.exe`) desde
+   https://github.com/UB-Mannheim/tesseract/wiki y ejecutarlo, marcando **Spanish**
+   entre los idiomas adicionales.
+2. O en PowerShell: `winget install UB-Mannheim.TesseractOCR`
+3. Cerrar y abrir una terminal nueva (la ventana vieja no recoge el PATH nuevo) y
+   verificar con los comandos de arriba.
+
+Si `tesseract --list-langs` no muestra `spa`, copiar el archivo `spa.traineddata` del
+modelo `tessdata_best` a `C:\Program Files\Tesseract-OCR\tessdata\`. En PowerShell
+como administrador:
+
+```powershell
+Invoke-WebRequest -Uri "https://github.com/tesseract-ocr/tessdata_best/raw/main/spa.traineddata" -OutFile "C:\Program Files\Tesseract-OCR\tessdata\spa.traineddata"
+```
+
+Variante portable (la que prescribe la metodología): descargar el ZIP de UB-Mannheim y
+descomprimirlo en `SALIDAS\_herramientas\tesseract\`, sin tocar el PATH; en ese caso el
+script apunta al ejecutable con `pytesseract.pytesseract.tesseract_cmd`.
+
+### Linux
+
+```sh
+sudo apt-get update
+sudo apt-get install -y tesseract-ocr tesseract-ocr-spa
+```
+
+### macOS
+
+```sh
+brew install tesseract
+```
+
+Si `spa` no aparece en la lista, copiar `spa.traineddata` de `tessdata_best` a la
+carpeta `tessdata` de la instalación (`$(brew --prefix)/share/tessdata/`).
+
 ## Contenido
 
 | Carpeta | Qué hay |
@@ -34,7 +89,7 @@ constancias, certificados, identificaciones, estados de cuenta, etc.
 
 - Python 3.10 o superior: `pip install -r requirements.txt`
 - [Tesseract OCR](https://github.com/tesseract-ocr/tesseract) con el idioma español (`spa`, de preferencia
-  el modelo de `tessdata_best`).
+  el modelo de `tessdata_best`). Instalación y verificación: ver **Paso 0** arriba.
 - Poppler (`pdftoppm`, `pdfinfo`).
 
 ## Prueba rápida
@@ -49,6 +104,9 @@ python -m unittest discover -s herramientas/tests -v
 Resultado esperado: `tablas 2 · diferencias 0 · campos que coinciden 34`.
 
 ## Cómo usarlo con tu agente
+
+Antes de todo, el agente verifica Tesseract según el **Paso 0**: si falta, se detiene y le indica
+al usuario cómo instalarlo.
 
 1. Copia `plantillas/AGENTS_plantilla.md` a la raíz de tu proyecto como `AGENTS.md` y llena el **contrato
    documental** (qué fuente manda para cada dato, qué hacer si difieren o faltan, qué totales se validan).

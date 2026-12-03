@@ -126,7 +126,7 @@ visual) y `letras.py` (números, rumbos e importes en letras). Ver el [README](.
 |---|---|---|
 | Lenguaje | Python 3 | Usar el que ya exista en la máquina; no crear entornos dentro del proyecto. |
 | PDF → imagen | `pdftoppm` (Poppler) o `pypdf` | `pdftoppm -r 200` **renderiza la página completa**. `pypdf` extrae la imagen incrustada: rápido, pero solo sirve si cada página es **una** imagen completa; verificarlo. |
-| OCR | Tesseract 5 + modelo `spa` (tessdata_best), vía `pytesseract` | Ruta explícita al ejecutable; `image_to_data` para obtener palabras **con posición**; `--psm 3` por defecto, `--psm 6` para tablas. |
+| OCR | Tesseract 5 + modelo `spa` (tessdata_best), vía `pytesseract` | Ruta explícita al ejecutable; `image_to_data` para obtener palabras **con posición**; `--psm 3` por defecto, `--psm 6` para tablas. **Verificar antes de empezar (Paso 0 del README): sin Tesseract + `spa` no se avanza.** |
 | Imágenes | Pillow | Recortes de campos, JPEG calidad 85, lado mayor ≤ 2200 px para la evidencia. |
 | Word | `python-docx`, `lxml` | Un `.docx` es un ZIP: los datos están en `word/document.xml`, las imágenes en `word/media/`. |
 | Excel | `openpyxl` | Totales con fórmula **y** valor calculado. |
@@ -177,6 +177,9 @@ para conocer el formato real (¿texto o escaneo?, ¿una o dos hojas por expedien
 - Listar todos los archivos fuente, contar páginas, calcular SHA-256.
 - Identificar expedientes **por su contenido** (OCR de la zona del identificador) y detectar duplicados,
   faltantes y páginas sin identidad.
+- Verificar Tesseract: `tesseract --version` y `tesseract --list-langs` (debe aparecer `spa`). Si falta
+  el motor o el modelo, **no se avanza**: el agente le indica al usuario cómo instalarlo (README, Paso 0)
+  y se detiene hasta que esté instalado.
 - Correr las pruebas unitarias (`python -m unittest discover -v`). Si fallan, no se avanza.
 - Guardar el estado de la corrida en `SALIDAS\_corrida_actual.json`.
 
