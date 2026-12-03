@@ -57,6 +57,30 @@ sudo apt-get update
 sudo apt-get install -y tesseract-ocr tesseract-ocr-spa
 ```
 
+El paquete `tesseract-ocr-spa` de la distribución trae el modelo `fast`; la metodología
+prescribe el modelo `best` (más preciso). Para usarlo, reemplazar el archivo
+`spa.traineddata` por el de `tessdata_best`:
+
+```sh
+sudo curl -sL -o /usr/share/tesseract-ocr/5/tessdata/spa.traineddata https://github.com/tesseract-ocr/tessdata_best/raw/main/spa.traineddata
+```
+
+(Ruta de ejemplo en Ubuntu/Debian; la carpeta `tessdata` depende de la instalación:
+verificarla con `tesseract --list-langs`.)
+
+### Si usas Muse desde el móvil (WhatsApp)
+
+No necesitas instalar nada en el teléfono. El flujo corre en el ambiente del agente
+(Muse): tú envías el PDF por WhatsApp pidiendo la revisión y el agente hace el
+inventario, el OCR, la lectura visual, el cotejo y los entregables, y te los devuelve
+por el mismo canal. El Paso 0 aplica al ambiente del agente, no a tu teléfono: el
+agente verifica su propio Tesseract antes de empezar y, si falta, lo instala o te
+avisa. Nota: el ambiente del agente se puede reemplazar y lo instalado fuera de su
+carpeta personal no persiste, por eso el Paso 0 se verifica en cada sesión. Límites:
+un PDF o unos cuantos por WhatsApp funcionan bien; para cientos de documentos, el
+flujo está pensado para carpetas en PC; y un archivo muy pesado puede topar con los
+límites de subida del canal.
+
 ### macOS
 
 ```sh
